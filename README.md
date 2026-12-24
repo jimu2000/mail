@@ -1,16 +1,3 @@
-# Mail — Temporary Email Distribution
-
-<p align="center">
-  <a href="https://github.com/jimu2000/mail/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/jimu2000/mail"></a>
-  <a href="https://github.com/jimu2000/mail/blob/main/LICENSE"><img alt="MIT License" src="https://img.shields.io/github/license/jimu2000/mail"></a>
-  <img alt="GitHub top language" src="https://img.shields.io/github/languages/top/jimu2000/mail">
-  <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/jimu2000/mail">
-</p>
-
-[Telegram group](https://t.me/+r28QOzgdNVUwYTAx) · Contact: rrn@muse.ai
-
-Based on cloudflare_temp_email © Dream Hunter (MIT) · Distribution © 2026 jimu2000 (MIT)
-
 <!-- markdownlint-disable-file MD033 MD045 -->
 # Cloudflare Temp Email - Free Temporary Email Service
 
@@ -94,6 +81,21 @@ Based on cloudflare_temp_email © Dream Hunter (MIT) · Distribution © 2026 jim
   - [Changelog](#changelog)
 
 </details>
+
+## One-Click Install
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/jimu2000/mail)
+
+Or run the installer script (creates D1, migrates, writes config, builds the frontend, deploys the Worker, optionally sets push secrets):
+
+```bash
+git clone https://github.com/jimu2000/mail.git
+cd mail
+bash install.sh
+# non-interactive: MAIL_DOMAIN=example.com ADMIN_PASSWORD=your-password bash install.sh
+```
+
+After installing, enable **Email Routing** for your domain in the Cloudflare dashboard and point the catch-all rule to the deployed Worker. Change the default admin password / JWT secret if you used the button deploy.
 
 ## Deployment Documentation - Quick Start
 

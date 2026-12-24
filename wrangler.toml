@@ -1,0 +1,39 @@
+# Deploy to Cloudflare 一键部署配置 (脱敏模板, 无真实凭据/域名)
+# 按钮部署后请在 Worker 设置里改 DOMAINS/ADMIN_PASSWORDS/JWT_SECRET,
+# 并按 README 初始化 D1 (db/schema.sql + db/20*.sql) 与 Email Routing。
+name = "mail"
+main = "worker/src/worker.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = [ "nodejs_compat" ]
+keep_vars = true
+workers_dev = true
+
+[assets]
+directory = "frontend/dist/"
+binding = "ASSETS"
+run_worker_first = true
+
+[triggers]
+crons = [ "0 0 * * *" ]
+
+[vars]
+DEFAULT_LANG = "zh"
+TITLE = "Mail"
+PREFIX = ""
+ADMIN_PASSWORDS = ["change-me-admin-password"]
+DEFAULT_DOMAINS = ["example.com"]
+DOMAINS = ["example.com"]
+JWT_SECRET = "change-me-jwt-secret"
+BLACK_LIST = ""
+ENABLE_USER_CREATE_EMAIL = true
+ENABLE_USER_DELETE_EMAIL = true
+ENABLE_AUTO_REPLY = false
+ENABLE_AI_EMAIL_EXTRACT = true
+AI_EXTRACT_MODE = "local"
+ENABLE_CHECK_JUNK_MAIL = true
+JUNK_MAIL_CHECK_LIST = ["dmarc"]
+JUNK_MAIL_FORCE_PASS_LIST = []
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mail-db"

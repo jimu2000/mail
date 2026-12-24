@@ -18,7 +18,9 @@
 ## v1.16.0(main)
 
 ### Features
+- feat: |install| one-click install: Deploy to Cloudflare button, install.sh (D1+migrate+config+build+deploy), root wrangler template
 
+- feat: |Push| Selectable Bark encryption (none/AES-128/192/256-CBC/AES-128/256-GCM) with current-mode display and key-length validation
 - feat: |Admin| Detailed settings: domain enable/limit/default, seven push channels with dedup, translation follow-UI/auto, retention, attachments, share defaults, remote-image blocking, admin session length
 - feat: |Distribution| Seven-channel push (mbark/ntfy split, ServerChan optional), admin push settings with masked secrets, mail search/share/domains, dual MIT attribution
 - feat: |Email| Add optional AI screening to block abusive outgoing user mail. System verification emails count toward site-wide send limits without using the sender’s address balance.

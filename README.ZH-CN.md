@@ -1,16 +1,3 @@
-# Mail — 临时邮箱发行版
-
-<p align="center">
-  <a href="https://github.com/jimu2000/mail/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/jimu2000/mail"></a>
-  <a href="https://github.com/jimu2000/mail/blob/main/LICENSE"><img alt="MIT License" src="https://img.shields.io/github/license/jimu2000/mail"></a>
-  <img alt="GitHub top language" src="https://img.shields.io/github/languages/top/jimu2000/mail">
-  <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/jimu2000/mail">
-</p>
-
-[Telegram 交流群](https://t.me/+r28QOzgdNVUwYTAx) · 联系：rrn@muse.ai
-
-基于 cloudflare_temp_email © Dream Hunter (MIT) · 发行版 © 2026 jimu2000 (MIT)
-
 <!-- markdownlint-disable-file MD033 MD045 -->
 # Cloudflare 临时邮箱 - 免费搭建临时邮件服务
 
@@ -41,6 +28,8 @@
   <a href="README.md">English</a> |
   <strong>简体中文</strong> |
   <a href="docs/readme/README.JA.md">日本語</a> |
+
+
   <a href="docs/readme/README.ES.md">Español</a> |
   <a href="docs/readme/README.PT-BR.md">Português (Brasil)</a> |
   <a href="docs/readme/README.DE.md">Deutsch</a> |
@@ -56,6 +45,21 @@
   <a href="https://mail.awsl.uk/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/buttons-dark.svg#zh-demo"><img src="docs/assets/readme/buttons.svg#zh-demo" width="101" height="36" alt="在线体验"></picture></a>
   <a href="https://t.me/cloudflare_temp_email"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/buttons-dark.svg#zh-telegram"><img src="docs/assets/readme/buttons.svg#zh-telegram" width="135" height="36" alt="Telegram 社群"></picture></a>
 </p>
+## 一键安装
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/jimu2000/mail)
+
+或跑安装脚本（自动建 D1、迁移、写配置、构建前端、部署 Worker，可选设置推送 Secret）：
+
+```bash
+git clone https://github.com/jimu2000/mail.git
+cd mail
+bash install.sh
+# 免交互: MAIL_DOMAIN=example.com ADMIN_PASSWORD=你的密码 bash install.sh
+```
+
+装完后在 Cloudflare 控制台为域名启用 **Email Routing**，Catch-all 规则指向部署好的 Worker。按钮部署的记得改默认管理员密码 / JWT Secret。
+
 
 > 本项目仅供学习和个人用途，请勿将其用于任何违法行为，否则后果自负。
 
