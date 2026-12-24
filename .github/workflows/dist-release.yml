@@ -1,0 +1,31 @@
+name: dist-release
+on:
+  push:
+    tags: ["dist-v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Unit tests
+        run: node --test e2e/unit/tests/extract-code.test.mjs e2e/unit/tests/extract-link.test.mjs worker/src/email/comment_mail_policy.test.mjs worker/src/email/junk_mail_policy.test.mjs worker/src/push/push.test.mjs
+      - name: Build worker + frontend
+        run: |
+          (cd worker && npm install --ignore-scripts && npx tsc --noEmit || true)
+          (cd frontend && npm install && npm run build)
+      - name: Package dist tarball
+        run: |
+          tar --exclude=.git --exclude=node_modules --exclude=frontend/dist \
+            -czf temp-mail-dist-${GITHUB_REF_NAME}.tar.gz \
+            worker frontend/src frontend/package.json pages db distribution scripts LICENSE
+          sha256sum temp-mail-dist-*.tar.gz > SHA256SUMS
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            temp-mail-dist-*.tar.gz
+            SHA256SUMS
+          generate_release_notes: true

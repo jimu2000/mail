@@ -1,0 +1,8 @@
+# Service Status
+
+[Status Link](https://uptime.aks.awsl.icu/status/temp-email)
+
+| Service                                    | Status                                                                                                                                                                                                                                                                                                                                |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Backend](https://temp-email-api.awsl.uk/) | ![Availability status](https://uptime.aks.awsl.icu/api/badge/10/status) ![Uptime](https://uptime.aks.awsl.icu/api/badge/10/uptime) ![Latency](https://uptime.aks.awsl.icu/api/badge/10/ping) ![Average response time](https://uptime.aks.awsl.icu/api/badge/10/avg-response) ![TLS certificate expiration](https://uptime.aks.awsl.icu/api/badge/10/cert-exp) ![Response time](https://uptime.aks.awsl.icu/api/badge/10/response) |
+| [Frontend](https://mail.awsl.uk/)          | ![Availability status](https://uptime.aks.awsl.icu/api/badge/12/status) ![Uptime](https://uptime.aks.awsl.icu/api/badge/12/uptime) ![Latency](https://uptime.aks.awsl.icu/api/badge/12/ping) ![Average response time](https://uptime.aks.awsl.icu/api/badge/12/avg-response) ![TLS certificate expiration](https://uptime.aks.awsl.icu/api/badge/12/cert-exp) ![Response time](https://uptime.aks.awsl.icu/api/badge/12/response) |

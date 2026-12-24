@@ -1,0 +1,52 @@
+name = "temp-email"
+main = "src/worker.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = [ "nodejs_compat" ]
+keep_vars = true
+workers_dev = true
+
+[assets]
+directory = "../frontend/dist/"
+binding = "ASSETS"
+run_worker_first = true
+
+[triggers]
+crons = [ "0 0 * * *" ]
+
+[vars]
+DEFAULT_LANG = "zh"
+TITLE = "Your Brand"
+PREFIX = ""
+PASSWORDS = "REPLACE_ME"
+ADMIN_PASSWORDS = "REPLACE_ME"
+DEFAULT_DOMAINS = ["example.com", "mail.example.com"]
+DOMAINS = ["example.com", "mail.example.com"]
+JWT_SECRET = "REPLACE_ME"
+BLACK_LIST = ""
+ENABLE_USER_CREATE_EMAIL = true
+ENABLE_USER_DELETE_EMAIL = true
+ENABLE_AUTO_REPLY = false
+ENABLE_AI_EMAIL_EXTRACT = true
+AI_EXTRACT_MODE = "local"
+# Junk check, low false-positive: reject only explicit DMARC fail from
+# Cloudflare's own Authentication-Results; never force-pass.
+ENABLE_CHECK_JUNK_MAIL = true
+JUNK_MAIL_CHECK_LIST = ["dmarc"]
+JUNK_MAIL_FORCE_PASS_LIST = []
+
+[[d1_databases]]
+binding = "DB"
+database_name = "temp-email-db"
+database_id = "REPLACE_ME"
+
+# IP rate limits: address creation, password login, send mail (upstream #1313)
+[[unsafe.bindings]]
+name = "RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+# Attachment storage (R2 private bucket, optional)
+# [[r2_buckets]]
+# binding = "ATTACHMENTS_R2"
+# bucket_name = "temp-email-attachments"
