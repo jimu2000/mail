@@ -1,21 +1,29 @@
 <!-- markdownlint-disable-file MD033 MD045 -->
-# Cloudflare Temp Email - Free Temporary Email Service
+# mail — Temporary Email Distribution
+
+> **mail distribution** based on [cloudflare_temp_email](https://github.com/dreamhunter2333/cloudflare_temp_email): multi-domain inbox, sub-addresses, mail history, 7-channel push, translation and detailed settings, with one-click install on Cloudflare Workers + D1.
+>
+> **Features:** domain management (enable/disable, default domain, catch-all, address limits) · sub-addresses · mail history with full-text search · push via Bark (AES encryption modes) / mbark / ntfy / Telegram Bot / PushPlus / Webhook / ServerChan · one-click mail translation following UI language · detailed admin settings (retention, attachments, sharing, remote-image blocking, session) · one-click install (Deploy to Cloudflare button + `install.sh`).
+>
+> **Attribution:** Based on cloudflare_temp_email © Dream Hunter (MIT) · Distribution © 2026 jimu2000 (MIT) · Contact: rrn@muse.ai · Telegram: https://t.me/+r28QOzgdNVUwYTAx
+>
+> **中文：** mail 发行版，基于 cloudflare_temp_email：多域名收信、子邮箱、邮件历史、推送七路、翻译、详细设置，Cloudflare Workers + D1 一键安装。双署名见上，联系 rrn@muse.ai。
 
 <p align="center">
   <a href="https://temp-mail-docs.awsl.uk/en/" target="_blank">
     <img alt="docs" src="https://img.shields.io/badge/docs-grey?logo=vitepress">
   </a>
-  <a href="https://github.com/dreamhunter2333/cloudflare_temp_email/releases/latest" target="_blank">
+  <a href="https://github.com/jimu2000/mail/releases/latest" target="_blank">
     <img alt="GitHub release" src="https://img.shields.io/github/v/release/dreamhunter2333/cloudflare_temp_email">
   </a>
-  <a href="https://github.com/dreamhunter2333/cloudflare_temp_email/blob/main/LICENSE" target="_blank">
+  <a href="https://github.com/jimu2000/mail/blob/main/LICENSE" target="_blank">
     <img alt="MIT License" src="https://img.shields.io/github/license/dreamhunter2333/cloudflare_temp_email">
   </a>
-  <a href="https://github.com/dreamhunter2333/cloudflare_temp_email/graphs/contributors" target="_blank">
+  <a href="https://github.com/jimu2000/mail/graphs/contributors" target="_blank">
    <img alt="GitHub contributors" src="https://img.shields.io/github/contributors/dreamhunter2333/cloudflare_temp_email">
   </a>
-  <img alt="GitHub top language" src="https://img.shields.io/github/languages/top/dreamhunter2333/cloudflare_temp_email">
-  <img alt="GitHub commit" src="https://img.shields.io/github/last-commit/dreamhunter2333/cloudflare_temp_email">
+  <img alt="GitHub top language" src="https://img.shields.io/github/languages/top/jimu2000/mail">
+  <img alt="GitHub commit" src="https://img.shields.io/github/last-commit/jimu2000/mail">
 </p>
 
 <p align="center">
