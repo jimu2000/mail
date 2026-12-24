@@ -1,21 +1,29 @@
 <!-- markdownlint-disable-file MD033 MD045 -->
-# Cloudflare 临时邮箱 - 免费搭建临时邮件服务
+# mail — 临时邮箱发行版
+
+> **mail 发行版**，基于 [cloudflare_temp_email](https://github.com/dreamhunter2333/cloudflare_temp_email)：多域名收信、子邮箱、邮件历史、推送七路、翻译、详细设置，Cloudflare Workers + D1 一键安装。
+>
+> **功能：** 域名管理（启停/默认域/catch-all/地址上限）· 子邮箱 · 邮件历史全文搜索 · 推送七路 Bark（AES 加密方式可选）/ mbark / ntfy / Telegram Bot / PushPlus / Webhook / Server酱 · 邮件一键翻译默认跟界面语言 · 详细设置（保留天数/附件/分享/远程图片阻断/会话时长）· 一键安装（Deploy to Cloudflare 按钮 + `install.sh`）。
+>
+> **署名：** Based on cloudflare_temp_email © Dream Hunter (MIT) · Distribution © 2026 jimu2000 (MIT) · 联系：rrn@muse.ai · Telegram 群：https://t.me/+r28QOzgdNVUwYTAx
+>
+> **English:** mail distribution based on cloudflare_temp_email — multi-domain inbox, sub-addresses, mail history, 7-channel push, translation, detailed settings, one-click install. Contact rrn@muse.ai.
 
 <p align="center">
   <a href="https://temp-mail-docs.awsl.uk/zh/" target="_blank">
     <img alt="docs" src="https://img.shields.io/badge/docs-grey?logo=vitepress">
   </a>
-  <a href="https://github.com/dreamhunter2333/cloudflare_temp_email/releases/latest" target="_blank">
+  <a href="https://github.com/jimu2000/mail/releases/latest" target="_blank">
     <img alt="GitHub release" src="https://img.shields.io/github/v/release/dreamhunter2333/cloudflare_temp_email">
   </a>
-  <a href="https://github.com/dreamhunter2333/cloudflare_temp_email/blob/main/LICENSE" target="_blank">
+  <a href="https://github.com/jimu2000/mail/blob/main/LICENSE" target="_blank">
     <img alt="MIT License" src="https://img.shields.io/github/license/dreamhunter2333/cloudflare_temp_email">
   </a>
-  <a href="https://github.com/dreamhunter2333/cloudflare_temp_email/graphs/contributors" target="_blank">
+  <a href="https://github.com/jimu2000/mail/graphs/contributors" target="_blank">
    <img alt="GitHub contributors" src="https://img.shields.io/github/contributors/dreamhunter2333/cloudflare_temp_email">
   </a>
-  <img alt="GitHub top language" src="https://img.shields.io/github/languages/top/dreamhunter2333/cloudflare_temp_email">
-  <img alt="GitHub commit" src="https://img.shields.io/github/last-commit/dreamhunter2333/cloudflare_temp_email">
+  <img alt="GitHub top language" src="https://img.shields.io/github/languages/top/jimu2000/mail">
+  <img alt="GitHub commit" src="https://img.shields.io/github/last-commit/jimu2000/mail">
 </p>
 
 <p align="center">
