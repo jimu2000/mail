@@ -23,3 +23,12 @@ test("real YouTube comment senders push, marketing does not", () => {
     assert.equal(commentMailSource("YouTube <no-reply@youtube.com>"), "YouTube");
     assert.equal(commentMailSource("YouTube <hello@youtube.com>"), null);
 });
+
+test("comment senders skip code/link push, GitHub auth sender does not", () => {
+    // sendBark() returns early when commentMailSource(from) is non-null,
+    // so these only push "new comment"; noreply@github.com (real
+    // registration/verification mail) must stay on the code/link path.
+    assert.equal(commentMailSource("jimu2000 <notifications@github.com>"), "GitHub");
+    assert.equal(commentMailSource("YouTube <noreply@youtube.com>"), "YouTube");
+    assert.equal(commentMailSource("GitHub <noreply@github.com>"), null);
+});
