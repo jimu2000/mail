@@ -17,6 +17,13 @@ const EXCLUDE_URL = /(unsubscribe|opt-?out|privacy|terms|cookie|preferences|mana
 // path contains signup/verify words, e.g. gstatic .../signup/.../logo.svg
 const STATIC_ASSET = /\.(?:svg|png|jpe?g|gif|webp|ico|css|js|woff2?|ttf|otf)(?:[?#]|$)/i;
 const TOKEN_PARAM = /[?&](token|code|key|t|auth|verify|confirmation_token|activation_token)=[^&\s]{4,}/i;
+// GitHub notification-mail links are never auth links, however many
+// verify/confirm words the commented issue/PR contains: notification
+// inbox + unsubscribe-auth, and issue/PR/discussion/commit/etc pages.
+// Real GitHub auth paths stay eligible, e.g.
+// /users/<name>/emails/<id>/confirm_verification/<token>,
+// /password_reset/<token>, /<owner>/<repo>/invitations.
+const GITHUB_NOTIFICATION_PATH = /^\/(?:notifications|settings\/notifications)(?:\/|$)|^\/[^/]+\/[^/]+\/(?:issues|pull|discussions|commit|commits|actions|releases|tree|blob|compare|checks)(?:\/|$)|unsubscribe-auth/i;
 
 function cleanUrl(raw: string): string {
     return raw
@@ -66,6 +73,9 @@ function score(c: Candidate, subject: string): number {
     let s = 0;
     let parsed: URL;
     try { parsed = new URL(c.url); } catch { return -100; }
+    const host = parsed.hostname.toLowerCase();
+    if ((host === 'github.com' || host.endsWith('.github.com'))
+        && GITHUB_NOTIFICATION_PATH.test(parsed.pathname)) return -100;
     const pathQuery = `${parsed.pathname}${parsed.search}`.toLowerCase();
     for (const kw of AUTH_URL_KEYWORDS) {
         if (pathQuery.includes(kw)) { s += 3; break; }
