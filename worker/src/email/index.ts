@@ -55,6 +55,9 @@ async function sendBark(
     env: Bindings, from: string, toAddress: string,
     subject: string, bodyText: string, aiExtractResult: unknown
 ): Promise<void> {
+    // Comment-notification mail only pushes "new comment"; never
+    // classify its links/codes as registration (double-push bug).
+    if (commentMailSource(from)) return;
     const extract = aiExtractResult as { type?: string, result?: string } | null;
     const code = (extract?.type === "auth_code" && extract?.result)
         ? extract.result
